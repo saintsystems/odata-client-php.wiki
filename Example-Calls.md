@@ -8,12 +8,18 @@
     // Using the example OData service from odata.org
     $odataServiceUrl = 'http://services.odata.org/V4/TripPinService';
     $odataClient = new ODataClient($odataServiceUrl);
+```
+
+## Initialize the OData Client with an Authentication Delegate
+
+```php
+    use SaintSystems\OData;
 
     // Need to authenticate the requests to the service? 
     // Pass in a Closure as the second argument
     // which will get passed the request object
 
-    // Access token retrieved from an oauth
+    // Access token retrieved from an oauth provider
     $accessToken = 'abc';
     $odataClient = new ODataClient($odataServiceUrl, function($request) {
         $request->headers['Authorization'] = 'Bearer '.$accessToken;
