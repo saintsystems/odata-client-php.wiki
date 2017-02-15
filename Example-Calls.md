@@ -34,3 +34,10 @@
     $person = $odataClient->from('People')->find('russellwhyte');
     echo "Hello, I am $person->FirstName ";
 ```
+
+## Get only certain properties/columns from a collection
+
+```php
+    // Select only the "FirstName" and "LastName" properties
+    $people = $odataClient->from('People')->select('FirstName','LastName')->get();
+```
