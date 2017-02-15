@@ -41,3 +41,13 @@
     // Select only the "FirstName" and "LastName" properties
     $people = $odataClient->from('People')->select('FirstName','LastName')->get();
 ```
+
+## Filter a collection
+
+```php
+    // Select only records whose FirstName = "Russell"
+    $people = $odataClient->from('People')->where('FirstName','=','Russell')->get();
+
+    // Omitting the "=" operator defaults to "=" operator (synonymous with the request above)
+    $people = $odataClient->from('People')->where('FirstName','Russell')->get();
+```
