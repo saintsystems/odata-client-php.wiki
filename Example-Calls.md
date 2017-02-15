@@ -23,12 +23,15 @@
     // Access token retrieved from an oauth provider
     $accessToken = 'abc';
     $odataClient = new ODataClient($odataServiceUrl, function($request) {
+
         // OAuth Bearer Token Authentication
         $request->headers['Authorization'] = 'Bearer '.$accessToken;
+
         // OR Basic Authentication
         $username = 'foo';
         $password = 'bar';
         $request->headers['Authorization'] = 'Basic '.base64_encode($username.':'.$password);
+
     });
 ```
 
