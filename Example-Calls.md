@@ -2,6 +2,7 @@
 
 ## Initialize the OData Client
 
+```php
     // Using the example OData service from odata.org
     $odataServiceUrl = 'http://services.odata.org/V4/TripPinService';
     $odataClient = new ODataClient($odataServiceUrl);
@@ -12,15 +13,20 @@
     $accessToken = 'abc';
     $odataClient = new ODataClient($odataServiceUrl, function($request) {
         $request->headers['Authorization'] = 'Bearer '.$accessToken;
-});
+    });
+```
 
 ## Get a collection of items
 
+```php
     // Retrieve all entities from the "People" Entity Set
     $people = $odataClient->from('People')->get();
+```
 
 ## Get a specific item from a collection by ID
  
+```php
     // Or retrieve a specific entity by the Entity ID/Key
     $person = $odataClient->from('People')->find('russellwhyte');
     echo "Hello, I am $person->FirstName ";
+```
