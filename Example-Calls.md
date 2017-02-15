@@ -1,5 +1,5 @@
 # Usage Examples
-***
+
 ## Initialize the OData Client
 
     // Using the example OData service from odata.org
