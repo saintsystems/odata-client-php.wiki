@@ -7,8 +7,10 @@
     $odataServiceUrl = 'http://services.odata.org/V4/TripPinService';
     $odataClient = new ODataClient($odataServiceUrl);
 
-    // Need to authenticate the requests to the service? Pass in a Closure as the second argument
-    // which will get passed the request object 
+    // Need to authenticate the requests to the service? 
+    // Pass in a Closure as the second argument
+    // which will get passed the request object
+
     // Access token retrieved from an oauth
     $accessToken = 'abc';
     $odataClient = new ODataClient($odataServiceUrl, function($request) {
