@@ -16,8 +16,9 @@
     use SaintSystems\OData;
 
     // Need to authenticate the requests to the service? 
-    // Pass in a Closure as the second argument
-    // which will get passed the request object
+    // Pass in an Authentication Delegate Closure as the second argument
+    // which will get passed the request object. The Closure will be
+    // called prior to every request.
 
     // Access token retrieved from an oauth provider
     $accessToken = 'abc';
