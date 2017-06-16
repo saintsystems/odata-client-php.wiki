@@ -39,7 +39,7 @@
 
 ```php
     // Retrieve all entities from the "People" Entity Set
-    // Issues a GET HTTP request to http://services.odata.org/V4/TripPinService/People
+    // Issues an HTTP GET request to http://services.odata.org/V4/TripPinService/People
     $people = $odataClient->from('People')->get();
 ```
 
@@ -47,7 +47,7 @@
  
 ```php
     // Or retrieve a specific entity by the Entity ID/Key
-    // Issues a GET HTTP request to http://services.odata.org/V4/TripPinService/People('russellwhyte')
+    // Issues an HTTP GET request to http://services.odata.org/V4/TripPinService/People('russellwhyte')
     $person = $odataClient->from('People')->find('russellwhyte');
     echo "Hello, I am $person->FirstName ";
 ```
@@ -56,7 +56,7 @@
 
 ```php
     // Select only the "FirstName" and "LastName" properties
-    // Issues a GET HTTP request to http://services.odata.org/V4/TripPinService/People?$select=FirstName,LastName
+    // Issues an HTTP GET request to http://services.odata.org/V4/TripPinService/People?$select=FirstName,LastName
     $people = $odataClient->from('People')->select('FirstName','LastName')->get();
 ```
 
@@ -64,7 +64,7 @@
 
 ```php
     // Select only records whose FirstName = "Russell"
-    // Issues a GET HTTP request to http://services.odata.org/V4/TripPinService/People?$filter=FirstName eq 'Russell'
+    // Issues an HTTP GET request to http://services.odata.org/V4/TripPinService/People?$filter=FirstName eq 'Russell'
     $people = $odataClient->from('People')->where('FirstName','=','Russell')->get();
 
     // Omitting the "=" operator defaults to "=" operator (synonymous with the request above)
