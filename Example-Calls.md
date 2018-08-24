@@ -6,7 +6,7 @@
     use SaintSystems\OData;
 
     // Using the example OData service from odata.org
-    $odataServiceUrl = 'http://services.odata.org/V4/TripPinService';
+    $odataServiceUrl = 'https://services.odata.org/V4/TripPinService';
     $odataClient = new ODataClient($odataServiceUrl);
 ```
 
