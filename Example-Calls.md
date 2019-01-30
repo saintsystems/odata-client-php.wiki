@@ -3,7 +3,7 @@
 ## Initialize the OData Client
 
 ```php
-    use SaintSystems\OData;
+    use SaintSystems\OData\ODataClient;
 
     // Using the example OData service from odata.org
     $odataServiceUrl = 'https://services.odata.org/V4/TripPinService';
@@ -13,7 +13,7 @@
 ## Initialize the OData Client with an Authentication Delegate
 
 ```php
-    use SaintSystems\OData;
+    use SaintSystems\OData\ODataClient;
 
     // Need to authenticate the requests to the service? 
     // Pass in an Authentication Delegate Closure as the second argument
