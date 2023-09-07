@@ -52,6 +52,15 @@
     echo "Hello, I am $person->FirstName ";
 ```
 
+##Get a specific item from a collection by multi-part ID
+
+```php
+    // Or retrieve a specific entity by the Entity multi-part ID/Key
+    // Issues an HTTP GET request to http://services.odata.org/V4/TripPinService/People('russellwhyte')
+    $person = $odataClient->from('People')->find(['username' => 'russellwhyte', 'userid' => '1']);
+    echo "Hello, I am $person->FirstName ";
+```
+
 ## Get only certain properties/columns from a collection
 
 ```php
