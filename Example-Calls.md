@@ -52,7 +52,7 @@
     echo "Hello, I am $person->FirstName ";
 ```
 
-##Get a specific item from a collection by multi-part ID
+## Get a specific item from a collection by multi-part ID
 
 ```php
     // Or retrieve a specific entity by the Entity multi-part ID/Key
