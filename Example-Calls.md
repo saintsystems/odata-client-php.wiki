@@ -104,6 +104,12 @@
     // Skip the first 8 records (page 1) and get the first person on page 2 (the 9th Person)
     // This will issue a second request to the @odata.nextLink endpoint to retrieve the second page of results in order to get the 9th person in the EntitySet (Marshall Garay)
     $ninthPerson = $people ->skip(8)->first();
+
+    // Iterating through the cursor LazyCollection will automatically issue 3 http requests
+    // to the OData Endpoint as it's being iterated to retrieve all 3 pages (20 records) from the EntitySet
+    $data->each(function($person) {
+        echo $person->UserName;
+    });
 ```
 
 ## Filter a collection
