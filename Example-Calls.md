@@ -90,6 +90,22 @@
     $people = $odataClient->from('People')->skip(2)->get();
 ```
 
+## Page through a collection
+```php
+    // Request 8 records per page using the 'pageSize' method on the Builder
+    // Call 'cursor' method which returns a LazyCollection generator
+    $people = $odataClient->from('People')->pageSize(8)->cursor();
+
+    $totalRecordCount = $people ->count(); // Will return 20, which is the total number of 'Person' records in the Person EntitySet
+
+    $firstPerson = $people ->first(); // Will return the first person in the EntitySet (Russell Whyte)
+    $lastPerson = $people ->last(); // Will return the last person in the EntitySet (Krista Kemp, from page 3 of the paginated results)
+
+    // Skip the first 8 records (page 1) and get the first person on page 2 (the 9th Person)
+    // This will issue a second request to the @odata.nextLink endpoint to retrieve the second page of results in order to get the 9th person in the EntitySet (Marshall Garay)
+    $ninthPerson = $people ->skip(8)->first();
+```
+
 ## Filter a collection
 
 ```php
